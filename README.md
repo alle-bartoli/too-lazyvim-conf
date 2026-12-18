@@ -20,6 +20,21 @@ Open Neovim with this config:
 NVIM_APPNAME=alle-bartoli/too-lazyvim-conf/ nvim
 ```
 
+## Configuration maintenance
+
+Language, debugging, and test extras are managed through `:LazyExtras` and `lazyvim.json`.
+Custom plugin specs retain project detection, formatting preferences, and workflow-specific
+settings rather than copying the extras' defaults.
+Theme overrides retain personal styling, transparency, and theme selection/persistence.
+
+Bun and custom Delve debug presets extend the Node and Go presets supplied by the extras.
+Custom Go presets use the `Delve:` prefix to distinguish them in the debugger picker.
+Verbose DAP logging is opt-in; see [Bun debugging](docs/bun-debug.md).
+
+Bruno YAML collections use standard `.yaml`/`.yml` support without a custom plugin.
+The local [Bruno DSL support](lua/alle/bru/README.md) remains available for `.bru` files;
+those files are not treated as YAML.
+
 ## Plugins
 
 ### colorscheme

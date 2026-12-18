@@ -123,7 +123,6 @@ return {
 
             -- TypeScript / JavaScript (vtsls is faster than tsserver)
             vtsls = {
-               enabled = true,
                -- Start only in projects with an explicit TS/JS config.
                -- The built-in vtsls root_dir otherwise falls back to cwd.
                root_dir = function(bufnr, on_dir)
@@ -133,13 +132,6 @@ return {
                   end
                end,
                single_file_support = false,
-               filetypes = {
-                  "javascript",
-                  "javascriptreact",
-                  "typescript",
-                  "typescriptreact",
-                  "astro",
-               },
                settings = ts_inlay_hints(),
                on_attach = ts_on_attach,
             },
@@ -213,18 +205,9 @@ return {
             },
             html = {},
 
-            -- Linting: only start in projects that have an eslint config file
+            -- nvim-lspconfig's root_dir already requires an ESLint config.
+            -- Keep legacy filetype aliases in addition to the upstream filetypes.
             eslint = {
-               root_markers = {
-                  ".eslintrc.cjs",
-                  ".eslintrc.js",
-                  ".eslintrc.json",
-                  ".eslintrc.yaml",
-                  ".eslintrc.yml",
-                  "eslint.config.js",
-                  "eslint.config.mjs",
-                  "eslint.config.cjs",
-               },
                filetypes = {
                   "javascript",
                   "javascriptreact",
@@ -235,11 +218,7 @@ return {
                   "vue",
                   "svelte",
                   "astro",
-               },
-               settings = {
-                  workingDirectories = {
-                     mode = "auto",
-                  },
+                  "htmlangular",
                },
             },
 
@@ -302,22 +281,10 @@ return {
 
             -- Go (extends lazyvim.plugins.extras.lang.go)
             gopls = {
-               -- Prioritize go.work for multi-module workspaces, fallback to go.mod
-               root_markers = { "go.work", "go.mod", ".git" },
                settings = {
                   gopls = {
                      -- Enable extra static analysis checks
-                     analyses = { unusedparams = true, shadow = true },
-                     -- Comprehensive inlay hints for Go's implicit typing
-                     hints = {
-                        assignVariableTypes = true,
-                        compositeLiteralFields = true,
-                        compositeLiteralTypes = true,
-                        constantValues = true,
-                        functionTypeParameters = true,
-                        parameterNames = true,
-                        rangeVariableTypes = true,
-                     },
+                     analyses = { shadow = true },
                   },
                },
             },
@@ -330,9 +297,6 @@ return {
                   "astro.config.ts",
                   "astro.config.js",
                   ".git",
-               },
-               filetypes = {
-                  "astro",
                },
                init_options = {
                   typescript = {
@@ -369,13 +333,11 @@ return {
             markdown_oxide = {
                root_markers = { ".obsidian", ".moxide.toml" },
                workspace_required = true,
-               capabilities = {
-                  workspace = {
-                     didChangeWatchedFiles = { dynamicRegistration = true },
-                  },
-               },
             },
          }) --[[@as table]]
+
+         -- Extend the TypeScript extra's filetypes instead of replacing its defaults.
+         LazyVim.extend(opts.servers.vtsls, "filetypes", { "astro" })
 
          -- Setup hooks per server
          opts.setup = opts.setup or {}

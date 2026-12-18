@@ -62,36 +62,11 @@ return {
       priority = 1000,
       opts = function()
          return {
-            -- default settings.
-            transparent = true, -- Enable this to disable setting the background color
-            terminal_colors = true, -- Configure the colors used when opening a `:terminal` in [Neovim](https://github.com/neovim/neovim)
+            transparent = true, -- Keep the background transparent.
             styles = {
-               -- Style to be applied to different syntax groups
-               -- Value is any valid attr-list value for `:help nvim_set_hl`
-               comments = { italic = true },
-               keywords = { italic = true },
-               functions = {},
-               variables = {},
-               -- Background styles. Can be "dark", "transparent" or "normal"
                sidebars = "transparent",
-               floats = "transparent", -- style for floating windows
+               floats = "transparent",
             },
-            sidebars = { "qf", "help" }, -- Set a darker background on sidebar-like windows. For example: `["qf", "vista_kind", "terminal", "packer"]`
-            day_brightness = 0.3, -- Adjusts the brightness of the colors of the **Day** style. Number between 0 and 1, from dull to vibrant colors
-            hide_inactive_statusline = false, -- Enabling this option, will hide inactive statuslines and replace them with a thin border instead. Should work with the standard **StatusLine** and **LuaLine**.
-            dim_inactive = false, -- dims inactive windows
-            lualine_bold = false, -- When `true`, section headers in the lualine theme will be bold
-
-            --- You can override specific color groups to use other groups or a hex color
-            --- function will be called with a ColorScheme table
-            ---@param _colors table
-            on_colors = function(_colors) end,
-
-            --- You can override specific highlights to use other groups or a hex color
-            --- function will be called with a Highlights and ColorScheme table
-            ---@param _highlights table
-            ---@param _colors table
-            on_highlights = function(_highlights, _colors) end,
          }
       end,
    },
@@ -104,21 +79,14 @@ return {
       tag = "v2.0.1",
       opts = {
          theme = {
-            style = "dark", --  "dark" | "light"
             contrast = "high", -- "default" | "high"
             transparent = true, -- true | false
          },
          colors = {
-            mode = "default", -- "default" | "dark" | "light"
             fluo = "cyan", -- "pink" | "cyan" | "yellow" | "orange" | "green"
             custom = {
                saturation = "70", -- "" | string representing an integer between 0 and 100
-               light = "", -- "" | string representing an integer between 0 and 100
             },
-         },
-         ui = {
-            borders = "inverse", -- "theme" | "inverse" | "fluo" | "none"
-            aggressive_spell = false, -- true | false
          },
       },
    },
@@ -134,81 +102,22 @@ return {
 
          lackluster.setup({
             disable_plugin = {
-               bufferline = false, -- Using bufferline
                cmp = true, -- Using blink.cmp, not nvim-cmp
-               dashboard = false, -- Using snacks dashboard
-               flash = false, -- Using flash
-               git_gutter = false,
-               git_signs = false, -- Using gitsigns
-               indentmini = false,
-               headlines = false,
-               lazy = false, -- Using lazy.nvim
-               lightbulb = false,
-               lsp_config = false, -- Using lspconfig
-               mason = false, -- Using mason
-               mini_diff = false,
-               navic = false,
-               noice = false, -- Using noice
-               notify = false, -- Using nvim-notify
-               oil = false,
-               rainbow_delimiter = false,
-               scrollbar = false,
                telescope = true, -- NOT using telescope
-               todo_comments = false, -- Using todo-comments
-               tree = false, -- Using neo-tree
-               trouble = false, -- Using trouble
-               which_key = false, -- Using which-key
-               yanky = false,
             },
-            -- tweak_color allows you to overwrite the default colors in the lackluster theme
-            tweak_color = {
-               -- you can set a value to a custom hexcode like' #aaaa77' (hashtag required)
-               -- or if the value is 'default' or nil it will use lackluster's default color
-               -- lack = "#aaaa77",
-               lack = "default",
-               luster = "default",
-               orange = "default",
-               yellow = "default",
-               green = "default",
-               blue = "default",
-               red = "default", -- "#b817ff",
-               -- WARN: Watchout! messing with grays is probs a bad idea, its very easy to shoot yourself in the foot!
-               -- black = "default",
-               -- gray1 = "default",
-               -- gray2 = "default",
-               -- gray3 = "default",
-               -- gray4 = "default",
-               -- gray5 = "default",
-               -- gray6 = "default",
-               -- gray7 = "default",
-               -- gray8 = "default",
-               -- gray9 = "default",
-            },
-            -- You can overwrite the following syntax colors by setting them to one of...
-            --   1) a hexcode like "#a1b2c3" for a custom color.
-            --   2) "default" or nil will just use whatever lackluster's default is.
             tweak_syntax = {
                string = "#a1d1ed",
                string_escape = color.yellow,
-               comment = color.lack, -- "#78b37d", -- color.gray4, -- or gray5
+               comment = color.lack,
                builtin = color.yellow, -- builtin modules and functions.
-               type = "#e5a8ff", -- color.orange,
+               type = "#e5a8ff",
                keyword = "#764279",
                keyword_return = "#ffea70",
-               keyword_exception = color.orange, -- "default",
+               keyword_exception = color.orange,
             },
-            -- You can overwrite the following background colors by setting them to one of...
-            --   1) a hexcode like "#a1b2c3" for a custom color
-            --   2) "none" for transparency
-            --   3) "default" or nil will just use whatever lackluster's default is.
             tweak_background = {
                normal = "none", -- transparent
-               -- normal = 'none',    -- transparent
-               -- normal = '#a1b2c3', -- hexcode
-               -- normal = color.green, -- lackluster color
-               telescope = "default",
                menu = color.gray3,
-               popup = "default",
             },
          })
 
@@ -232,40 +141,10 @@ return {
       lazy = not is_selected_colorscheme({ "catppuccin", "catppuccin-mocha" }),
       priority = 1000,
       opts = {
-         flavour = "auto", -- latte, frappe, macchiato, mocha
-         background = { -- :h background
-            light = "latte",
-            dark = "mocha",
-         },
          transparent_background = true, -- disables setting the background color.
          float = {
             transparent = true, -- transparent floating windows (v2.0+)
          },
-         term_colors = false, -- sets terminal colors (e.g. `g:terminal_color_0`)
-         dim_inactive = {
-            enabled = false, -- dims the background color of inactive window
-            shade = "dark",
-            percentage = 0.15, -- percentage of the shade to apply to the inactive window
-         },
-         no_italic = false, -- Force no italic
-         no_bold = false, -- Force no bold
-         no_underline = false, -- Force no underline
-         styles = { -- Handles the styles of general hi groups (see `:h highlight-args`):
-            comments = { "italic" }, -- Change the style of comments
-            conditionals = { "italic" },
-            loops = {},
-            functions = {},
-            keywords = {},
-            strings = {},
-            variables = {},
-            numbers = {},
-            booleans = {},
-            properties = {},
-            types = {},
-            operators = {},
-            -- miscs = {}, -- Uncomment to turn off hard-coded styles
-         },
-         color_overrides = {},
          custom_highlights = function(colors)
             return {
                NeoTreeEndOfBuffer = { bg = "NONE" },
@@ -293,21 +172,6 @@ return {
       "sponkurtus2/angelic.nvim",
       lazy = not is_selected_colorscheme({ "angelic" }),
       priority = 1000,
-      -- config = function()
-      --    require("angelic").setup({
-      --       transparent = true, -- Boolean: Sets the background to transparent
-      --       italics = {
-      --          comments = true, -- Boolean: Italicizes comments
-      --          keywords = true, -- Boolean: Italicizes keywords
-      --          functions = true, -- Boolean: Italicizes functions
-      --          strings = true, -- Boolean: Italicizes strings
-      --          variables = true, -- Boolean: Italicizes variables
-      --       },
-      --       overrides = {}, -- A dictionary of group names, can be a function returning a dictionary or a table.
-      --       palette_overrides = {},
-      --    })
-      --    vim.cmd.colorscheme("angelic")
-      -- end,
    },
 
    -- kanagawa
@@ -316,16 +180,7 @@ return {
       lazy = true,
       priority = 1000,
       opts = {
-         compile = false,
-         undercurl = true,
-         commentStyle = { italic = true },
-         functionStyle = {},
-         keywordStyle = { italic = true },
-         statementStyle = { bold = true },
-         typeStyle = {},
          transparent = true, -- transparent background
-         dimInactive = false,
-         terminalColors = true,
          colors = {
             theme = {
                all = {
@@ -336,10 +191,6 @@ return {
             },
          },
          theme = "dragon", -- "wave" | "dragon" | "lotus"
-         background = {
-            dark = "wave",
-            light = "lotus",
-         },
       },
    },
 
@@ -350,26 +201,7 @@ return {
       priority = 1000,
       opts = {
          transparent_background = true,
-         terminal_colors = true,
          devicons = true, -- highlight the icons of `nvim-web-devicons`
-         styles = {
-            comment = { italic = true },
-            keyword = { italic = true }, -- any other keyword
-            type = { italic = true }, -- (preferred) int, long, char, etc
-            storageclass = { italic = true }, -- static, register, volatile, etc
-            structure = { italic = true }, -- struct, union, enum, etc
-            parameter = { italic = true }, -- parameter pass in function
-            annotation = { italic = true },
-            tag_attribute = { italic = true }, -- attribute of tag in reactjs
-         },
-         filter = "pro", -- classic | octagon | pro | machine | ristretto | spectrum
-         -- Enable this will disable filter option
-         day_night = {
-            enable = false, -- turn off by default
-            day_filter = "pro", -- classic | octagon | pro | machine | ristretto | spectrum
-            night_filter = "spectrum", -- classic | octagon | pro | machine | ristretto | spectrum
-         },
-         inc_search = "background", -- underline | background
          background_clear = {
             "float_win",
             "toggleterm",
@@ -380,16 +212,6 @@ return {
             "neo-tree",
             "bufferline", -- better used if background of `neo-tree` or `nvim-tree` is cleared
          }, -- "float_win", "toggleterm", "telescope", "which-key", "renamer", "neo-tree", "nvim-tree", "bufferline"
-         plugins = {
-            bufferline = {
-               underline_selected = false,
-               underline_visible = false,
-            },
-            indent_blankline = {
-               context_highlight = "pro", -- default | pro
-               context_start_underline = false,
-            },
-         },
          ---@param c { base: { dimmed3: string } }
          override = function(c)
             return {
@@ -409,20 +231,7 @@ return {
       lazy = not is_selected_colorscheme({ "rose-pine" }),
       priority = 1000,
       opts = {
-         variant = "auto", -- auto, main, moon, or dawn
-         dark_variant = "main", -- main, moon, or dawn
-         dim_inactive_windows = false,
-         extend_background_behind_borders = true,
-
-         enable = {
-            terminal = true,
-            legacy_highlights = true, -- Improve compatibility for previous versions of Neovim
-            migrations = true, -- Handle deprecated options automatically
-         },
-
          styles = {
-            bold = true,
-            italic = true,
             -- Native rose-pine transparency. Must be true: with
             -- `extend_background_behind_borders = true` and this false,
             -- rose-pine forces an opaque `palette.surface` bg on Normal,
@@ -431,42 +240,7 @@ return {
          },
 
          groups = {
-            border = "muted",
-            link = "iris",
-            panel = "surface",
-
-            error = "love",
-            hint = "iris",
-            info = "foam",
-            note = "pine",
-            todo = "rose",
-            warn = "gold",
-
-            git_add = "foam",
-            git_change = "rose",
-            git_delete = "love",
-            git_dirty = "rose",
-            git_ignore = "muted",
-            git_merge = "iris",
-            git_rename = "pine",
-            git_stage = "iris",
-            git_text = "rose",
-            git_untracked = "subtle",
-
-            h1 = "iris",
-            h2 = "foam",
-            h3 = "rose",
-            h4 = "gold",
-            h5 = "pine",
             h6 = "foam",
-         },
-
-         -- Override the builtin palette per variant.
-         palette = {
-            -- moon = {
-            --    base = "#18191a",
-            --    overlay = "#363738",
-            -- },
          },
 
          -- NOTE: Highlight groups are extended (merged) by default.
@@ -475,27 +249,7 @@ return {
             -- Keep Diffview side panels transparent with rosé pine.
             DiffviewNormal = { bg = "NONE" },
             DiffviewWinSeparator = { bg = "NONE" },
-            -- Comment = { fg = "foam" },
-            -- StatusLine = { fg = "love", bg = "love", blend = 15 },
-            -- VertSplit = { fg = "muted", bg = "muted" },
-            -- Visual = { fg = "base", bg = "text", inherit = false },
          },
-
-         --- @dev Hook to mutate highlights before they are applied.
-         --- @param _group string
-         --- @param _highlight table
-         --- @param _palette table
-         before_highlight = function(_group, _highlight, _palette)
-            -- Disable all undercurls:
-            -- if _highlight.undercurl then
-            --    _highlight.undercurl = false
-            -- end
-            --
-            -- Swap a palette colour:
-            -- if _highlight.fg == _palette.pine then
-            --    _highlight.fg = _palette.foam
-            -- end
-         end,
       },
    },
 

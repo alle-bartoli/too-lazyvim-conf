@@ -2,6 +2,12 @@
 
 Neovim syntax highlighting and filetype support for [Bruno](https://www.usebruno.com/) API client files (`.bru`).
 
+## Scope
+
+This support is only for Bruno's `.bru` DSL.
+Bruno collections saved as `.yaml` or `.yml` use Neovim's standard YAML support instead.
+Do not assign the YAML filetype to existing DSL files: they use a different syntax.
+
 ## Features
 
 - **Syntax Highlighting** - Full support for Bruno's DSL including HTTP methods, headers, body types, variables, and more

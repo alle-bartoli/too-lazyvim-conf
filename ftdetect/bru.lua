@@ -1,8 +1,6 @@
--- ~/.config/nvim/ftdetect/bru.lua
-
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-   pattern = "*.bru",
-   callback = function()
-      vim.bo.filetype = "bru"
-   end,
+-- Legacy Bruno DSL only; YAML collections use Neovim's standard YAML detection.
+vim.filetype.add({
+   extension = {
+      bru = "bru",
+   },
 })

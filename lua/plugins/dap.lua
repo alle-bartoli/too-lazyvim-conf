@@ -9,13 +9,12 @@ return {
          local dap = require("dap")
 
          ----------------------------------
-         -- Signs + logging
+         -- Signs
          ----------------------------------
 
          vim.fn.sign_define("DapBreakpoint", { text = "●", texthl = "DiagnosticError" })
          vim.fn.sign_define("DapStopped", { text = "▶", texthl = "DiagnosticOk", linehl = "Visual" })
          vim.fn.sign_define("DapBreakpointRejected", { text = "◌", texthl = "DiagnosticWarn" })
-         dap.set_log_level("TRACE")
 
          ----------------------------------
          -- Bun adapter (stdio shim wrapping bun-debug-adapter-protocol)
@@ -63,7 +62,7 @@ return {
          }
 
          for _, language in ipairs(js_based_languages) do
-            dap.configurations[language] = bun_configs
+            dap.configurations[language] = vim.list_extend(dap.configurations[language] or {}, vim.deepcopy(bun_configs))
          end
 
          -- Per-project .vscode/launch.json (type "bun" entries) loads automatically via dap providers.
@@ -96,16 +95,16 @@ return {
             end
          end
 
-         dap.configurations.go = {
+         local delve_configs = {
             {
                type = "delve",
-               name = "Debug Package",
+               name = "Delve: Debug Package",
                request = "launch",
                program = "${fileDirname}",
             },
             {
                type = "delve",
-               name = "Debug (args)",
+               name = "Delve: Debug (args)",
                request = "launch",
                program = "${fileDirname}",
                args = function()
@@ -115,26 +114,27 @@ return {
             },
             {
                type = "delve",
-               name = "Debug test",
+               name = "Delve: Debug test",
                request = "launch",
                mode = "test",
                program = "${file}",
             },
             {
                type = "delve",
-               name = "Debug test (go.mod)",
+               name = "Delve: Debug test (go.mod)",
                request = "launch",
                mode = "test",
                program = "${workspaceFolder}",
             },
             {
                type = "delve",
-               name = "Attach",
+               name = "Delve: Attach",
                request = "attach",
                mode = "local",
                processId = require("dap.utils").pick_process,
             },
          }
+         dap.configurations.go = vim.list_extend(dap.configurations.go or {}, delve_configs)
       end,
    },
 }

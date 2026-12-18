@@ -120,8 +120,15 @@ const tlog = (tag, obj) => {
 
 Then tail `/tmp/bun-dap-shim.log` while reproducing.
 
-Native nvim-dap log: `~/.cache/nvim/dap.log` (TRACE level is enabled in
-`dap.lua`).
+DAP logging uses nvim-dap's default `INFO` level.
+For a troubleshooting session, enable verbose logging explicitly:
+
+```vim
+:lua require("dap").set_log_level("TRACE")
+```
+
+Use `:DapShowLog` to open the native log.
+Restore the default afterward with `:lua require("dap").set_log_level("INFO")`.
 
 ## Upstream tracking
 
