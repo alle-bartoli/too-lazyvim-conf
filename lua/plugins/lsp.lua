@@ -177,7 +177,7 @@ return {
 
                   local package_file = package_root .. "/package.json"
                   local ok, package = pcall(function()
-                     return vim.json.decode(table.concat(vim.fn.readfile(package_file), "\n"))
+                     return vim.json.decode(table.concat(vim.fn.readfile(package_file), "\n")) --[[@as table<string, any>]]
                   end)
                   if not ok or type(package) ~= "table" then
                      return
@@ -185,11 +185,14 @@ return {
 
                   for _, dependency_group in pairs({ "dependencies", "devDependencies" }) do
                      local dependencies = package[dependency_group]
-                     if dependencies and (
-                        dependencies.tailwindcss
-                        or dependencies["@tailwindcss/vite"]
-                        or dependencies["@tailwindcss/postcss"]
-                     ) then
+                     if
+                        dependencies
+                        and (
+                           dependencies.tailwindcss
+                           or dependencies["@tailwindcss/vite"]
+                           or dependencies["@tailwindcss/postcss"]
+                        )
+                     then
                         on_dir(package_root)
                         return
                      end
@@ -221,8 +224,6 @@ return {
                   "eslint.config.js",
                   "eslint.config.mjs",
                   "eslint.config.cjs",
-                  "package.json",
-                  ".git",
                },
                filetypes = {
                   "javascript",
