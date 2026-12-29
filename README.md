@@ -25,6 +25,7 @@ NVIM_APPNAME=alle-bartoli/too-lazyvim-conf/ nvim
 Language, debugging, and test extras are managed through `:LazyExtras` and `lazyvim.json`.
 Custom plugin specs retain project detection, formatting preferences, and workflow-specific
 settings rather than copying the extras' defaults.
+TypeScript and JavaScript inlay hints are disabled in vtsls without affecting other servers.
 Theme overrides retain personal styling, transparency, and theme selection/persistence.
 
 Bun and custom Delve debug presets extend the Node and Go presets supplied by the extras.

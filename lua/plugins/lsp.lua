@@ -50,33 +50,15 @@ return {
    {
       "neovim/nvim-lspconfig",
       opts = function(_, opts)
-         -- Disable TypeScript/JavaScript inlay hints to keep editor annotations out of source views.
-         local function ts_inlay_hints()
-            return {
-               typescript = {
-                  inlayHints = {
-                     includeInlayParameterNameHints = "none",
-                     includeInlayParameterNameHintsWhenArgumentMatchesName = false,
-                     includeInlayFunctionParameterTypeHints = false,
-                     includeInlayVariableTypeHints = false,
-                     includeInlayPropertyDeclarationTypeHints = false,
-                     includeInlayFunctionLikeReturnTypeHints = false,
-                     includeInlayEnumMemberValueHints = false,
-                  },
-               },
-               javascript = {
-                  inlayHints = {
-                     includeInlayParameterNameHints = "none",
-                     includeInlayParameterNameHintsWhenArgumentMatchesName = false,
-                     includeInlayFunctionParameterTypeHints = false,
-                     includeInlayVariableTypeHints = false,
-                     includeInlayPropertyDeclarationTypeHints = false,
-                     includeInlayFunctionLikeReturnTypeHints = false,
-                     includeInlayEnumMemberValueHints = false,
-                  },
-               },
-            }
-         end
+         -- vtsls uses VS Code setting names, not the tsserver includeInlay* preferences.
+         local disabled_inlay_hints = {
+            parameterNames = { enabled = "none" },
+            parameterTypes = { enabled = false },
+            variableTypes = { enabled = false },
+            propertyDeclarationTypes = { enabled = false },
+            functionLikeReturnTypes = { enabled = false },
+            enumMemberValues = { enabled = false },
+         }
 
          -- Common on_attach for TS/JS servers
          local function ts_on_attach(client, bufnr)
@@ -130,7 +112,10 @@ return {
                   end
                end,
                single_file_support = false,
-               settings = ts_inlay_hints(),
+               settings = {
+                  typescript = { inlayHints = disabled_inlay_hints },
+                  javascript = { inlayHints = disabled_inlay_hints },
+               },
                on_attach = ts_on_attach,
             },
 
