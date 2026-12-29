@@ -50,31 +50,29 @@ return {
    {
       "neovim/nvim-lspconfig",
       opts = function(_, opts)
-         -- Shared inlay hints config for TypeScript/JavaScript
-         -- TS shows fewer hints (literal only) since types are explicit
-         -- JS shows more hints (all) to compensate for dynamic typing
+         -- Disable TypeScript/JavaScript inlay hints to keep editor annotations out of source views.
          local function ts_inlay_hints()
             return {
                typescript = {
                   inlayHints = {
-                     includeInlayParameterNameHints = "literal", -- Only for literals, not variables
+                     includeInlayParameterNameHints = "none",
                      includeInlayParameterNameHintsWhenArgumentMatchesName = false,
-                     includeInlayFunctionParameterTypeHints = true,
-                     includeInlayVariableTypeHints = false, -- Avoid noise in typed TS
-                     includeInlayPropertyDeclarationTypeHints = true,
-                     includeInlayFunctionLikeReturnTypeHints = true,
-                     includeInlayEnumMemberValueHints = true,
+                     includeInlayFunctionParameterTypeHints = false,
+                     includeInlayVariableTypeHints = false,
+                     includeInlayPropertyDeclarationTypeHints = false,
+                     includeInlayFunctionLikeReturnTypeHints = false,
+                     includeInlayEnumMemberValueHints = false,
                   },
                },
                javascript = {
                   inlayHints = {
-                     includeInlayParameterNameHints = "all", -- More hints needed in untyped JS
+                     includeInlayParameterNameHints = "none",
                      includeInlayParameterNameHintsWhenArgumentMatchesName = false,
-                     includeInlayFunctionParameterTypeHints = true,
-                     includeInlayVariableTypeHints = true, -- Helpful in untyped JS
-                     includeInlayPropertyDeclarationTypeHints = true,
-                     includeInlayFunctionLikeReturnTypeHints = true,
-                     includeInlayEnumMemberValueHints = true,
+                     includeInlayFunctionParameterTypeHints = false,
+                     includeInlayVariableTypeHints = false,
+                     includeInlayPropertyDeclarationTypeHints = false,
+                     includeInlayFunctionLikeReturnTypeHints = false,
+                     includeInlayEnumMemberValueHints = false,
                   },
                },
             }
@@ -98,7 +96,7 @@ return {
                keys = {
                   {
                      "gd",
-                     "<cmd>FzfLua lsp_definitions jump1=true ignore_current_line=true silent=true<cr>",
+                     "<cmd>FzfLua lsp_definitions jump1=true ignore_current_line=true silent=true async_or_timeout=true<cr>",
                      desc = "Goto Definition",
                      has = "definition",
                   },
@@ -205,9 +203,9 @@ return {
             },
             html = {},
 
-            -- nvim-lspconfig's root_dir already requires an ESLint config.
-            -- Keep legacy filetype aliases in addition to the upstream filetypes.
             eslint = {
+               -- nvim-lspconfig's root_dir already requires an ESLint config.
+               -- Keep legacy filetype aliases in addition to the upstream filetypes.
                filetypes = {
                   "javascript",
                   "javascriptreact",
@@ -219,6 +217,9 @@ return {
                   "svelte",
                   "astro",
                   "htmlangular",
+               },
+               settings = {
+                  workingDirectories = { { mode = "auto" } },
                },
             },
 
